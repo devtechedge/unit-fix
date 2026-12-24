@@ -3,7 +3,7 @@ name = "unit-fix"
 version = "0.1.0"
 description = "Single-turn Python repair: patch a small function so hidden unit tests pass. Sandboxed exec grader, no LLM-as-judge."
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11,<3.14"
 license = { text = "MIT" }
 authors = [{ name = "devtechedge" }]
 keywords = [
@@ -17,7 +17,7 @@ keywords = [
     "sandbox",
 ]
 dependencies = [
-    "verifiers>=0.1.14,<0.2",
+    "verifiers>=0.3.1,<0.4",
     "datasets",
 ]
 
