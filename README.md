@@ -1,10 +1,26 @@
 # unit-fix
 
+[![CI](https://github.com/devtechedge/unit-fix/actions/workflows/ci.yml/badge.svg)](https://github.com/devtechedge/unit-fix/actions/workflows/ci.yml)
+[![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green)](LICENSE)
+
 Single-turn **Python repair** for RLVR / evals on the [Prime Intellect Environments Hub](https://app.primeintellect.ai/dashboard/environments).
 
-Hub: [devtechedge/unit-fix](https://app.primeintellect.ai/dashboard/environments/devtechedge/unit-fix) · Source: [github.com/devtechedge/unit-fix](https://github.com/devtechedge/unit-fix)
-
 A third environment next to [calendar-math](https://github.com/devtechedge/calendar-math) (datetime gold) and [meeting-slot](https://github.com/devtechedge/meeting-slot) (multi-turn tools). This one is **code**: a small broken function plus a failing unit test. The model puts a patched function in `<answer>` tags. The grader execs the tests in a stdlib sandbox - no LLM-as-judge, no source-string match on the main reward.
+
+> **Status:** The Prime Intellect Hub listing for `unit-fix` is not published yet; its Hub page returns "Environment unavailable". Install and run the environment locally or through `vf-eval` with the steps below.
+
+
+
+## Screenshots
+
+| Repository overview | README task table |
+| --- | --- |
+| ![Repository overview](docs/screenshots/01-repo-overview.png) | ![README task table](docs/screenshots/02-repo-details.png) |
+
+| Mobile repository view |
+| --- |
+| ![Mobile repository view](docs/screenshots/03-repo-mobile.png) |
 
 | Family | Bug the eval edge exists to catch |
 | --- | --- |
@@ -72,19 +88,13 @@ uv pip install -e .
 python -m pytest tests/test_unit_fix.py -q
 ```
 
-From the Hub:
-
-```bash
-prime env install devtechedge/unit-fix
-```
-
 ```python
 import verifiers as vf
 
 env = vf.load_environment("unit-fix")
 ```
 
-Requires `verifiers>=0.1.14,<0.2`.
+Requires `verifiers>=0.3.1,<0.4`.
 
 ## `load_environment` arguments
 
